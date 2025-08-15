@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  minishell:
+    build: .
+    restart: unless-stopped
+    networks:
+        - traefik_web
+    security_opt:
+      - no-new-privileges:true     # Empêche l'élévation de privilèges
+    read_only: true                # Système de fichiers en lecture seule
+    tmpfs:
+      - /tmp                       # Utilisation d'un système de fichiers temporaire
+    user: 1000:1000                # Exécuter le conteneur en tant qu'utilisateur non root
+    pids_limit: 50                 # Limitation du nombre de processus
+    mem_limit: 256m                # Limitation de la mémoire RAM
+    cpus: 0.5                      # Limitation de l'utilisation du CPU
+    cap_drop:
+      - ALL                        # Suppression de toutes les capacités Linux inutiles
+
+
+networks:
+  traefik_web:
+    external: true
